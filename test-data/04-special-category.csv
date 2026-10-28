@@ -1,0 +1,6 @@
+id,student,reference,institution,programme,year,category,start,end,source,seat,nri,oci,fn
+F-401,Aarav Demo,999900000401,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,Y,N,N
+F-402,Bela Demo,999900000402,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,N,Y,N
+F-403,Chen Demo,999900000403,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Supernumerary,N,N,Y
+F-404,Dara Demo,999900000404,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Supernumerary,N,N,N
+F-405,Esha Demo,999900000405,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,Y,Y,N
