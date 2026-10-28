@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APAAR VerifyNet | SIH26263 prototype (synthetic data)</title>
+  <meta name="description" content="Prototype for APAAR-based student data verification: Verification Passport, Resolution Desk and a tamper-evident evidence ledger. Synthetic data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0a2540;
+      --primary-dark: #061727;
+      --primary-light: #163e69;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --saffron: #f59e0b;
+      --saffron-dark: #d97706;
+      --emerald: #10b981;
+      --rose: #ef4444;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #f4f6fa;
+      color: var(--slate-800);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Top National Header */
+    .gov-strip {
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .gov-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .tricolor-flag {
+      display: inline-flex;
+      flex-direction: column;
+      width: 14px;
+      height: 10px;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .tricolor-flag div:nth-child(1) { background: #FF9933; height: 3.3px; }
+    .tricolor-flag div:nth-child(2) { background: #FFFFFF; height: 3.4px; }
+    .tricolor-flag div:nth-child(3) { background: #138808; height: 3.3px; }
+
+    .gov-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .status-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Main Navigation Header */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #0a2540 0%, #1e3a8a 100%);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(10,37,64,0.25);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .version-tag {
+      font-size: 13px;
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px solid #bfdbfe;
+    }
+    .brand-title p {
+      font-size: 14px;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .role-badge-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+    .role-label {
+      font-size: 13px;
+      color: var(--slate-600);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .role-select {
+      background: transparent;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .btn-judge-tour {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-judge-tour:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Sub-nav Tabs */
+    .tab-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 14px 18px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+    .tab-badge {
+      font-size: 13px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 6px;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+    .tab-badge.alert {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    /* Main Container */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Alert Banner */
+    .banner-scenario {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0a2540 100%);
+      color: white;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(10,37,64,0.12);
+    }
+    .banner-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .banner-text p {
+      font-size: 15px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .scenario-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-scenario {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-scenario:hover {
+      background: rgba(255,255,255,0.25);
+      border-color: white;
+    }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .metric-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .metric-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .metric-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -1px;
+      line-height: 1.1;
+    }
+    .metric-footer {
+      margin-top: 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .text-emerald { color: #059669; font-weight: 600; }
+    .text-rose { color: #dc2626; font-weight: 600; }
+    .text-saffron { color: #d97706; font-weight: 600; }
+
+    /* Capacity Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Grid Layouts for Content */
+    .two-column-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 1024px) {
+      .two-column-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card Panels */
+    .panel {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafbfc;
+    }
+    .panel-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-body {
+      padding: 20px;
+    }
+
+    /* Upload Drag & Drop Area */
+    .upload-dropzone {
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      background: #f8fafc;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .upload-dropzone:hover, .upload-dropzone.dragover {
+      border-color: var(--accent);
+      background: #eff6ff;
+    }
+    .upload-icon {
+      width: 52px;
+      height: 52px;
+      background: #dbeafe;
+      color: #2563eb;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      font-size: 24px;
+    }
+    .upload-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 4px;
+    }
+    .upload-subtitle {
+      font-size: 14px;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+    }
+    .upload-presets {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-preset {
+      background: white;
+      border: 1px solid var(--slate-300);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-preset:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #f0fdf4;
+    }
+
+    /* Data Tables */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 15px;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--slate-600);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--slate-800);
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover td {
+      background: #fafbfc;
+    }
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-error { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-warning { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .badge-info { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .badge-neutral { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: white; border-color: var(--slate-300); color: var(--slate-700); }
+    .btn-outline:hover { background: #f8fafc; border-color: var(--slate-400); }
+    .btn-danger { background: #ef4444; color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-success { background: #10b981; color: white; }
+    .btn-success:hover { background: #059669; }
+
+    /* Blockchain / Audit Hash Chain Visualization */
+    .hash-chain-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .hash-block {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      position: relative;
+      transition: all 0.3s;
+    }
+    .hash-block.corrupted {
+      border: 2px solid #ef4444 !important;
+      background: #fef2f2 !important;
+      animation: shake 0.4s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .block-index {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      background: #eff6ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .block-timestamp {
+      font-size: 13px;
+      color: var(--slate-400);
+      font-family: var(--font-mono);
+    }
+    .hash-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .hash-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-600);
+      width: 80px;
+      text-transform: uppercase;
+    }
+    .hash-val {
+      font-family: var(--font-mono);
+      background: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    /* Verifiable Credential QR Card */
+    .certificate-container {
+      background: #ffffff;
+      border: 4px double #0a2540;
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cert-seal {
+      width: 70px;
+      height: 70px;
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      opacity: 0.9;
+    }
+    .cert-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .cert-title h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0a2540;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cert-title p {
+      font-size: 14px;
+      color: var(--slate-600);
+      margin-top: 4px;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 24px;
+      align-items: center;
+      margin: 24px 0;
+    }
+    .qr-box {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .qr-svg {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Modal Dialog */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: white;
+      border-radius: 16px;
+      max-width: 580px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.2s;
+    }
+    .modal-overlay.open .modal-card {
+      transform: scale(1);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body {
+      padding: 24px;
+    }
+    .modal-footer {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* DPDP Act Compliance Checklist */
+    .compliance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      margin-bottom: 10px;
+    }
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      background: #10b981;
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  
+    .header-actions { flex-wrap: wrap; }
+    @media (max-width: 480px) {
+      .header-actions { width: 100%; }
+      .role-badge-selector { flex: 1 1 100%; }
+      .header-actions .btn-judge-tour { flex: 1 1 40%; justify-content: center; padding: 8px 10px; }
+      .navbar, header.navbar { flex-wrap: wrap; height: auto; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+      .role-select { max-width: 100%; width: 100%; box-sizing: border-box; }
+      .navbar > *, header.navbar > * { max-width: 100%; }
+      .gov-strip, .gov-strip-right { flex-wrap: wrap; height: auto; }
+    }
+  
+    @media print {
+      body.print-report *, body.print-cert * { visibility: hidden; }
+      body.print-report #reportPrint, body.print-report #reportPrint * { visibility: visible; }
+      body.print-report #reportPrint { position: absolute; left: 0; top: 0; width: 100%; }
+      body.print-cert #certDoc, body.print-cert #certDoc * { visibility: visible; }
+      body.print-cert #certDoc { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gov-strip">
+    <div class="gov-strip-left">
+      <div class="tricolor-flag"><div></div><div></div><div></div></div>
+      <span>SIH26263 PROTOTYPE &middot; SYNTHETIC DATA &middot; NOT AN OFFICIAL GOVERNMENT, AICTE OR MeitY SERVICE</span>
+    </div>
+    <div class="gov-strip-right">
+      <span>SIH 2026 &middot; DEMO DATA</span>
+      <div class="status-live-pill"><div class="pulse-dot"></div><span>SIMULATION MODE</span></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="brand-section">
+      <div class="brand-emblem">VN</div>
+      <div class="brand-title">
+        <h1>APAAR VerifyNet <span class="version-tag">PROTOTYPE</span></h1>
+        <p>Verification Passport, Resolution Desk and evidence ledger (synthetic demo)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="role-badge-selector">
+        <span class="role-label">Viewing as:</span>
+        <select class="role-select" id="roleSelector" aria-label="Viewing as">
+          <option value="regulator" title="Regulator view (aggregate only)">Regulator</option>
+          <option value="institution" title="Institution registrar (Demo College)">Registrar</option>
+          <option value="student" title="Student (Isha Demo)">Student</option>
+          <option value="verifier" title="Verifier (employer, demo)">Verifier</option>
+        </select>
+      </div>
+      <button class="btn-judge-tour" id="btnReset" type="button" style="background:#fff; border:1px solid var(--slate-300); color:var(--slate-700); box-shadow:none;"><span>Reset demo data</span></button>
+      <button class="btn-judge-tour" id="tourBtn" type="button">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>3-minute guided tour</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="overview" type="button">Overview<span class="tab-badge" id="bOverview"></span></button>
+    <button class="tab-btn" data-tab="intake" type="button">Intake &amp; batch check<span class="tab-badge" id="bIntake">CSV</span></button>
+    <button class="tab-btn" data-tab="resolution" type="button">Resolution Desk<span class="tab-badge alert" id="bRes"></span></button>
+    <button class="tab-btn" data-tab="passport" type="button">Verification Passport</button>
+    <button class="tab-btn" data-tab="reports" type="button">Reports &amp; policy<span class="tab-badge" id="bRep">CSV</span></button>
+    <button class="tab-btn" data-tab="consent" type="button">Consent &amp; privacy</button>
+    <button class="tab-btn" data-tab="sources" type="button">Mock sources<span class="tab-badge" id="bSrc"></span></button>
+    <button class="tab-btn" data-tab="ledger" type="button">Evidence ledger<span class="tab-badge" id="bLedger"></span></button>
+  </nav>
+
+  <main class="main-content">
+    <div id="roleNote" class="panel" style="margin-bottom:16px;"><div class="panel-body" style="padding:10px 16px; font-size:15px; color:var(--slate-600);"></div></div>
+
+    <!-- OVERVIEW -->
+    <div id="tab-overview" class="tab-panel-content">
+      <div class="banner-scenario">
+        <div class="banner-text">
+          <h2>Scenario simulator</h2>
+          <p>Each button loads a synthetic dataset. Results below are computed by the page from the records, caps and sources shown. Nothing is sent anywhere. Your changes are saved in this browser only. Use Reset demo data to start again.</p>
+        </div>
+        <div class="scenario-buttons" id="scenarioButtons">
+          <button class="btn-scenario" data-sc="clean" type="button">Clean admission cohort</button>
+          <button class="btn-scenario" data-sc="overcap" type="button">Intake over cap</button>
+          <button class="btn-scenario" data-sc="dual" type="button">Dual enrolment (overlap)</button>
+          <button class="btn-scenario" data-sc="transfer" type="button">Transfer with grade mismatch</button>
+          <button class="btn-scenario" data-sc="outage" type="button">Source outage gives Pending</button>
+          <button class="btn-scenario" data-sc="tamper" type="button">Ledger tampering</button>
+        </div>
+      </div>
+      <div class="metrics-grid" id="metrics"></div>
+      <div class="two-column-layout">
+        <div class="panel" style="grid-column:1 / -1;">
+          <div class="panel-header"><h2>Intake by programme (synthetic figures)</h2><span class="badge badge-neutral">Demo values</span></div>
+          <div class="panel-body"><div class="table-container"><table><thead><tr><th>Institution</th><th>Programme</th><th>Year</th><th>Approved intake</th><th>Supernumerary allowance</th><th>Regular enrolled</th><th>Supernumerary enrolled</th><th>NRI / OCI / FN</th><th>Status</th></tr></thead><tbody id="cohortBody"></tbody></table></div>
+          <p style="font-size:14px; color:var(--slate-600); margin-top:10px;">Caps are checked per institution, programme and year. A record over the cap is sent for review. Nothing is rejected automatically.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Open cases by severity</h2></div>
+          <div class="panel-body" id="sevBox"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px;">
+        <div class="panel-header"><h2>How VerifyNet fits around APAAR</h2></div>
+        <div class="panel-body" style="font-size:16px;">
+          <p>APAAR identifies a student. VerifyNet checks the admission data around that identifier: approved intake, supernumerary seats, NRI, OCI and foreign-national status, duplicate and overlapping enrolments, consent, and an evidence trail. It does not replace APAAR or DigiLocker.</p>
+          <p style="margin-top:8px;">Working in this prototype: the rule checks, CSV intake, review workflow, reports, hash chain and Ed25519 signatures. Mocked: APAAR, NAD, AICTE and institution systems, login, and the database. Connecting the real ones needs authorised access and a backend.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="tab-reports" class="tab-panel-content" style="display:none;">
+      <div class="panel" id="reportPrint">
+        <div class="panel-header"><h2>Admissions report by institution and programme</h2><span class="badge badge-neutral">Synthetic data</span></div>
+        <div class="panel-body">
+          <p style="font-size:16px; color:var(--slate-600); margin-bottom:12px;" id="repIntro"></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-primary" id="dlReport" type="button">Download admissions report (CSV)</button>
+            <button class="btn btn-outline" id="dlCases" type="button">Download flagged cases (CSV)</button>
+            <button class="btn btn-outline" id="printReport" type="button">Print or save as PDF</button>
+          </div>
+          <div class="table-container"><table><thead><tr><th>Institution</th><th>Programme</th><th>Year</th><th>Approved intake</th><th>Supernumerary allowance</th><th>Regular</th><th>Supernumerary</th><th>NRI</th><th>OCI</th><th>FN</th><th>Needs review</th><th>Pending</th></tr></thead><tbody id="repBody"></tbody></table></div>
+          <h3 style="margin:18px 0 8px; font-size:17px;">Flagged cases</h3>
+          <div class="table-container"><table><thead><tr><th>Case</th><th>Student</th><th>Flags</th><th>Risk</th></tr></thead><tbody id="repCases"></tbody></table></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px;">
+        <div class="panel-header"><h2>Policy assumptions (editable)</h2><span class="badge badge-warning">Demo values, not AICTE rules</span></div>
+        <div class="panel-body">
+          <p style="font-size:16px; color:var(--slate-600); margin-bottom:12px;">The problem statement names approved intake, supernumerary seats and NRI, OCI and foreign-national status, but the rules for them are not in it. These numbers are assumptions so the checks can run. Change them and every count and flag updates. Use the real figures from the approval records when they are available.</p>
+          <div class="table-container"><table><thead><tr><th>Institution</th><th>Programme</th><th>Approved intake</th><th>Supernumerary allowance</th><th>NRI/OCI/FN ceiling</th></tr></thead><tbody id="polBody"></tbody></table></div>
+          <div style="margin-top:10px;"><button class="btn btn-primary" id="polApply" type="button">Apply assumptions</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTAKE -->
+    <div id="tab-intake" class="tab-panel-content" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><h2>Bulk CSV intake and rule check</h2><span class="badge badge-info">Runs in your browser only</span></div>
+        <div class="panel-body">
+          <p style="font-size:15px; color:var(--slate-600); margin-bottom:12px;">Upload or paste a CSV with the headers <span class="mono-cell" style="font-family:var(--font-mono);">id, student, reference, institution, programme, year, category, start, end, source</span>. Optional columns: <span class="mono-cell" style="font-family:var(--font-mono);">seat</span> (Regular or Supernumerary) and <span class="mono-cell" style="font-family:var(--font-mono);">nri, oci, fn</span> (Y or N). Use synthetic identifiers like DEMO-1234 only. The check never proves that a real APAAR ID is genuine.</p>
+          <div class="upload-presets" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-outline" data-sample="clean" type="button">Load clean sample</button>
+            <button class="btn btn-outline" data-sample="overcap" type="button">Load over-cap sample</button>
+            <button class="btn btn-outline" data-sample="messy" type="button">Load messy sample</button>
+            <button class="btn btn-outline" data-sample="special" type="button">Load special-category sample</button>
+            <button class="btn btn-outline" id="dlTemplate" type="button">Download CSV template</button>
+            <label class="btn btn-outline" style="cursor:pointer;">Choose CSV file<input type="file" id="csvFile" accept=".csv,text/csv" style="display:none;"></label>
+          </div>
+          <textarea id="csvText" rows="7" aria-label="CSV text" style="width:100%; font-family:var(--font-mono); font-size:14px; padding:10px; border:1px solid var(--slate-300); border-radius:8px;" placeholder="Paste CSV here"></textarea>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="runCheck" type="button">Check batch</button>
+            <button class="btn btn-success" id="commitBatch" type="button" disabled>Add accepted rows to demo records</button>
+          </div>
+          <div id="batchResult" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOLUTION -->
+    <div id="tab-resolution" class="tab-panel-content" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><h2>Resolution Desk</h2><span class="badge badge-warning" id="resCount"></span></div>
+        <div class="panel-body">
+          <p style="font-size:15px; color:var(--slate-600); margin-bottom:12px;">A mismatch goes to the issuing college. When the college confirms, the record is re-checked and a fresh Passport is issued. Every step is written to the evidence ledger. Pending means a source did not answer. It does not mean a student is invalid.</p>
+          <div class="table-container"><table><thead><tr><th>Case</th><th>Student (demo)</th><th>Flags</th><th>Severity and risk</th><th>State</th><th>Action</th></tr></thead><tbody id="resBody"></tbody></table></div>
+          <div id="resNote" style="font-size:14px; color:var(--slate-600); margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSPORT -->
+    <div id="tab-passport" class="tab-panel-content" style="display:none;">
+      <div class="two-column-layout">
+        <div class="panel">
+          <div class="panel-header"><h2>Verification Passport</h2><span class="badge badge-neutral">Synthetic sample</span></div>
+          <div class="panel-body">
+            <div id="ppPick" style="margin-bottom:12px;"></div>
+            <div id="ppCard"></div>
+            <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;" id="certBtns">
+              <button class="btn btn-outline" id="btnCert" type="button">Preview sample certificate</button>
+              <button class="btn btn-outline" id="btnCertPrint" type="button">Print certificate</button>
+            </div>
+            <div id="certBox" style="margin-top:12px;"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Look up a Passport</h2></div>
+          <div class="panel-body">
+            <label for="ppId" style="font-size:14px; font-weight:700; color:var(--slate-700);">Passport ID</label>
+            <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;">
+              <input type="text" id="ppId" value="VRF-2026-0007" style="flex:1; min-width:140px; padding:8px 12px; border:1px solid var(--slate-300); border-radius:6px; font-family:var(--font-mono); font-size:15px;">
+              <button class="btn btn-primary" id="ppLookup" type="button">Look up</button>
+            </div>
+            <p style="font-size:14px; color:var(--slate-600); margin-top:8px;">The lookup only finds Passports in this demo. It answers only while the student's consent for the purpose is active, and it also checks the ledger chain.</p>
+            <div id="ppLookupBox" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONSENT -->
+    <div id="tab-consent" class="tab-panel-content" style="display:none;">
+      <div class="two-column-layout">
+        <div class="panel">
+          <div class="panel-header"><h2>Consent register (demo)</h2></div>
+          <div class="panel-body">
+            <p style="font-size:15px; color:var(--slate-600); margin-bottom:12px;">Consent is tied to one purpose and expires. When it is withdrawn, the verifier lookup stops answering for that student. The demo stores no Aadhaar number and no biometrics.</p>
+            <div class="table-container"><table><thead><tr><th>Student ref</th><th>Purpose</th><th>Expires</th><th>Status</th><th>Action</th></tr></thead><tbody id="consBody"></tbody></table></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>Design notes (not legal advice)</h2></div>
+          <div class="panel-body" style="font-size:14px; color:var(--slate-700); line-height:1.65;">
+            <p><strong>Digital Personal Data Protection Act, 2023</strong></p>
+            <ul style="margin:6px 0 10px 18px;">
+              <li><strong>Section 5, Notice:</strong> a consent request comes with a notice naming the data and the purpose, how to exercise rights, and how to complain to the Board.</li>
+              <li><strong>Section 6, Consent:</strong> specific to a purpose and limited to the data needed for it. Withdrawal must be as easy as giving it (s.6(4)).</li>
+              <li><strong>Section 8(7):</strong> erase data when consent is withdrawn or the purpose is no longer served, unless a law requires keeping it.</li>
+              <li><strong>Section 12:</strong> right to correction, completion, updating and erasure.</li>
+            </ul>
+            <p><strong>DPDP Rules, 2025</strong> were notified on 13 November 2025. Under Rule 1, Rules 1, 2 and 17 to 21 took effect on publication, Rule 4 after one year, and Rules 3, 5 to 16, 22 and 23 after eighteen months. Check the Gazette text and take legal advice before relying on any date.</p>
+            <p style="margin-top:8px;"><strong>This prototype is designed with these ideas in mind. It is not a compliance claim.</strong></p>
+            <p style="margin-top:8px;"><strong>Duplicate matching:</strong> the demo derives a keyed token from each reference (HMAC-SHA-256, demo key in the page). Anyone who holds that key can try all values of a short numeric ID, so a shared key gives only limited privacy. A real system would need per-purpose keys in an HSM or KMS, rate-limited lookups and access logs.</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div id="tab-sources" class="tab-panel-content" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><h2>Mock source adapters</h2><span class="badge badge-neutral">No real integrations</span></div>
+        <div class="panel-body">
+          <p style="font-size:15px; color:var(--slate-600); margin-bottom:12px;">These are fake adapters that return synthetic data. A production version would call authorised APIs under approvals. Switch a source offline to see Passports go to Pending instead of failing.</p>
+          <div class="table-container"><table><thead><tr><th>Adapter</th><th>What it stands for</th><th>Used for</th><th>Status</th><th>Action</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEDGER -->
+    <div id="tab-ledger" class="tab-panel-content" style="display:none;">
+      <div class="panel">
+        <div class="panel-header"><h2>Evidence ledger</h2><span class="badge" id="ledgerStatus"></span></div>
+        <div class="panel-body">
+          <p style="font-size:15px; color:var(--slate-600); margin-bottom:8px;" id="ledgerInfo"></p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-primary" id="btnVerify" type="button">Verify chain now</button>
+            <button class="btn btn-outline" id="btnSelfTest" type="button">Run Ed25519 self-test</button>
+            <button class="btn btn-danger" id="btnTamper" type="button">Simulate tampering with entry 3</button>
+            <button class="btn btn-success" id="btnRestore" type="button" style="display:none;">Restore entry 3</button>
+          </div>
+          <div id="selfTestOut" style="margin-bottom:12px; font-size:14px;" aria-live="polite"></div>
+          <div id="chain" class="hash-chain-timeline"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" style="position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#0f172a; color:#fff; padding:10px 16px; border-radius:8px; font-size:15px; max-width:92vw; display:none; z-index:9999; box-shadow:0 4px 14px rgba(0,0,0,.25);"></div>
+  <div id="tourCard" style="position:fixed; right:16px; bottom:16px; width:min(340px,92vw); background:#fff; border:1px solid var(--slate-300); border-radius:12px; padding:14px 16px; box-shadow:0 8px 24px rgba(0,0,0,.2); display:none; z-index:9998; font-size:15px;">
+    <div style="font-weight:700; margin-bottom:6px;" id="tourTitle"></div>
+    <div id="tourText" style="color:var(--slate-700); line-height:1.55;"></div>
+    <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" id="tourStop" type="button">Stop</button>
+      <button class="btn btn-primary" id="tourNext" type="button">Next</button>
+    </div>
+  </div>
+
+  <footer style="background:#ffffff; border-top:1px solid var(--border-color); padding:16px 24px; text-align:center; font-size:14px; color:var(--slate-600); margin-top:auto;">
+    <p>APAAR VerifyNet &middot; Smart India Hackathon 2026, problem statement SIH26263 &middot; prototype with synthetic data &middot; not affiliated with or endorsed by AICTE, MeitY or any government body</p>
+  </footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=new TextEncoder();
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const short=h=>h?h.slice(0,8)+'...'+h.slice(-4):'';
+const INST=['Demo College North','Demo College South','Demo Technical Institute'];
+const POL=[
+ {inst:INST[0],prog:'Computer Science',year:'2026-27',cap:4,sup:1,spec:2},
+ {inst:INST[1],prog:'Computer Science',year:'2026-27',cap:4,sup:0,spec:1},
+ {inst:INST[2],prog:'Mechanical',year:'2026-27',cap:3,sup:1,spec:1}];
+const HEAD=['id','student','reference','institution','programme','year','category','start','end','source'];
+const OPT=['seat','nri','oci','fn'];
+const KEY='verifynet_demo_v5';
+const isY=v=>/^(y|yes|true|1)$/i.test(String(v==null?'':v).trim());
+const isSpecial=r=>isY(r.nri)||isY(r.oci)||isY(r.fn);
+const isRef=v=>/^DEMO-\d{4}$/.test(v)||/^\d{12}$/.test(v);
+const CONF=['OVERLAP','GRADE','SUPERNUM','SPECIAL','NATSTATUS'];
+const FIX={INTAKE:'Fix: the institution confirms the approved intake, or moves the record to the right cohort or year.',DUPLICATE:'Fix: remove the duplicate row, or confirm these are different students.',OVERLAP:'Fix: the issuing college confirms dual study or a transfer, with dates.',GRADE:'Fix: the college confirms the correct grade.',REQUIRED:'Fix: fill the missing field and upload again.',IDENTIFIER:'Fix: correct the reference (12 digits, or DEMO-1234 in this demo).',CATEGORY:'Fix: pick a category from the list.',DATES:'Fix: correct the start and end dates.',POLICY:'Fix: confirm the approved intake for this programme, or retry the registry source.',SOURCE:'Fix: retry the source. The record stays Pending, never rejected.',SUPERNUM:'Fix: the institution confirms the supernumerary approval, or records the student as Regular within intake.',SPECIAL:'Fix: an officer checks the special-category ceiling (a demo assumption set in Reports).',NATSTATUS:'Fix: the institution confirms which single status applies.'};
+const WEIGHT={High:40,Medium:20,Pending:5};
+function riskOf(f){return Math.min(100,f.reduce((a,x)=>a+WEIGHT[x.sev],0));}
+const CATS=['General','OBC','SC','ST','EWS','Other'];
+const SEV={INTAKE:'High',DUPLICATE:'High',OVERLAP:'High',GRADE:'Medium',REQUIRED:'Medium',IDENTIFIER:'Medium',CATEGORY:'Medium',DATES:'Medium',POLICY:'Pending',SOURCE:'Pending',SUPERNUM:'High',SPECIAL:'Medium',NATSTATUS:'Medium'};
+const SOURCES=[
+ {k:'apaar',name:'Mock APAAR / ABC',what:'Stands for an authorised APAAR source (pilot, approval needed)',use:'Student reference match'},
+ {k:'erp',name:'Mock institution ERP',what:'Stands for a college record system (REST, CSV or SFTP)',use:'Enrolment and academic record'},
+ {k:'nad',name:'Mock NAD',what:'Stands for a national academic depository source',use:'Award check'},
+ {k:'aicte',name:'Mock approved-institution registry',what:'Stands for a list of approved institutions and intake',use:'Approved cap and programme'}];
+const ROLES={
+ regulator:{label:'Regulator view (aggregate only)',tabs:['overview','reports','consent','ledger'],note:'Regulator view shows aggregate data quality only: counts and caps, no student names.'},
+ institution:{label:'Institution registrar (Demo College)',tabs:['overview','intake','resolution','passport','reports','consent','sources','ledger'],note:'Institution view: upload batches, resolve cases, issue Passports.'},
+ student:{label:'Student (Isha Demo)',tabs:['passport','consent'],note:'Student view: your own Passport and consent only.'},
+ verifier:{label:'Verifier (employer, demo)',tabs:['passport'],note:'Verifier view: look up a Passport by ID. Answers only while the student consent is active.'}};
+let S, signer=null, pubHex='', privJwk=null, tab='overview', role='regulator', pendingBatch=null, tourStep=-1;
+
+function rec(a){return {id:a[0],student:a[1],reference:a[2],institution:a[3],programme:a[4],year:a[5],category:a[6],start:a[7],end:a[8],source:a[9],grade:a[10]||'ok',purpose:a[11]||'admission',seat:a[12]||'Regular',nri:a[13]||'',oci:a[14]||'',fn:a[15]||''};}
+const D=INST;
+const CLEAN=[
+ ['ADM-001','Ananya Demo','DEMO-1001',D[0],'Computer Science','2026-27','General','2026-08-01','2027-06-30','attested'],
+ ['ADM-002','Kavin Demo','DEMO-1002',D[0],'Computer Science','2026-27','OBC','2026-08-01','2027-06-30','attested'],
+ ['ADM-003','Meera Demo','DEMO-1003',D[0],'Computer Science','2026-27','SC','2026-08-01','2027-06-30','attested'],
+ ['ADM-004','Rohan Demo','DEMO-1004',D[0],'Computer Science','2026-27','General','2026-08-01','2027-06-30','attested'],
+ ['ADM-005','Diya Demo','DEMO-1005',D[1],'Computer Science','2026-27','General','2026-08-01','2027-06-30','attested'],
+ ['ADM-006','Vikram Demo','DEMO-1006',D[1],'Computer Science','2026-27','General','2026-08-01','2027-06-30','attested'],
+ ['ADM-007','Isha Demo','DEMO-1007',D[1],'Computer Science','2026-27','ST','2026-08-01','2027-06-30','attested'],
+ ['ADM-008','Arjun Demo','DEMO-1008',D[2],'Mechanical','2026-27','OBC','2026-08-01','2027-06-30','attested']];
+function seedFor(name){
+ let rows=CLEAN.map(a=>a.slice());
+ if(name==='dual'){
+  rows=rows.slice(0,7);
+  rows[4][6]='';            // ADM-005 missing category
+  rows[5][9]='unavailable'; // ADM-006 source did not answer
+  rows.push(['ADM-008','Isha Demo','DEMO-1007',D[2],'Mechanical','2026-27','ST','2026-08-01','2027-06-30','attested']);
+ }
+ if(name==='overcap'){rows.push(['ADM-009','Neel Demo','DEMO-1009',D[0],'Computer Science','2026-27','General','2026-08-02','2027-06-30','attested']);}
+ if(name==='transfer'){
+  rows=rows.slice(0,7);
+  rows.push(['ADM-008','Arjun Demo','DEMO-1008',D[2],'Mechanical','2026-27','OBC','2026-08-01','2027-06-30','attested']);
+  rows.push(['ADM-009','Rahul Demo','DEMO-1011',D[1],'Computer Science','2026-27','General','2026-08-01','2026-12-31','attested','mismatch','transfer']);
+  rows.push(['ADM-010','Rahul Demo','DEMO-1011',D[2],'Mechanical','2026-27','General','2027-01-02','2027-06-30','attested','ok','transfer']);
+ }
+ return rows.map(rec);
+}
+function fresh(name){
+ const sources={apaar:true,erp:true,nad:true,aicte:true};
+ if(name==='outage')sources.erp=false;
+ S={records:seedFor(name==='outage'||name==='tamper'?'clean':(name||'dual')),sources,resolved:{},state:{},consent:{},ledger:[],name:name||'dual'};
+ S.records.forEach(r=>{if(!S.consent[r.reference])S.consent[r.reference]={active:true,purpose:r.purpose,expires:'2027-06-30'};});
+}
+
+/* ---------- rules ---------- */
+function cohort(r,all){return all.filter(x=>x.institution===r.institution&&x.programme===r.programme&&x.year===r.year);}
+function findings(r,all){
+ const f=[];const add=(code,msg)=>{if(!(S.resolved[r.id]&&S.resolved[r.id][code]))f.push({code,msg,level:SEV[code]==='Pending'?'Pending':'Review',sev:SEV[code]});};
+ if(!r.student.trim()||!r.institution||!r.programme||!r.year)add('REQUIRED','Student, institution, programme or year is missing.');
+ if(!isRef(r.reference))add('IDENTIFIER','Use a 12-digit APAAR-format number or a synthetic DEMO-1234 reference. A matching format never proves a real APAAR ID exists or is genuine.');
+ if(!CATS.includes(r.category))add('CATEGORY','Category is missing or outside the demo list.');
+ const dt=/^\d{4}-\d{2}-\d{2}$/;
+ if(!dt.test(r.start)||!dt.test(r.end)||!Number.isFinite(Date.parse(r.start))||!Number.isFinite(Date.parse(r.end))||r.start>r.end)add('DATES','Valid start and end dates are needed, and the end cannot be before the start.');
+ const p=POL.find(p=>p.inst===r.institution&&p.prog===r.programme&&p.year===r.year);
+ if(!p)add('POLICY','No approved demo cap for this institution, programme and year.');
+ else if(!S.sources.aicte)add('POLICY','Approved-institution registry (mock) did not answer, so the cap is unconfirmed.');
+ else{
+  const c=cohort(r,all);const reg=c.filter(x=>x.seat!=='Supernumerary');const sup=c.filter(x=>x.seat==='Supernumerary');
+  if(r.seat==='Supernumerary'){const k=sup.findIndex(x=>x.id===r.id);if(k>=p.sup)add('SUPERNUM','Supernumerary record number '+(k+1)+' of '+sup.length+' against a demo supernumerary allowance of '+p.sup+'. It goes to officer review.');}
+  else{const k=reg.findIndex(x=>x.id===r.id);if(k>=p.cap)add('INTAKE','Regular record number '+(k+1)+' of '+reg.length+' submitted for a synthetic approved intake of '+p.cap+'. It goes to officer review. Nothing is rejected automatically.');}
+  if(isSpecial(r)){const sp=c.filter(isSpecial);const k=sp.findIndex(x=>x.id===r.id);if(k>=p.spec)add('SPECIAL','NRI, OCI or foreign-national record number '+(k+1)+' against a demo ceiling of '+p.spec+' (an assumption, not an AICTE rule).');}
+ }
+ if(all.some(x=>x.id!==r.id&&x.reference===r.reference&&x.institution===r.institution&&x.programme===r.programme&&x.year===r.year))add('DUPLICATE','The same student reference appears twice for this programme and year.');
+ if(all.some(x=>x.id!==r.id&&x.reference===r.reference&&(x.institution!==r.institution||x.programme!==r.programme)&&x.start<=r.end&&r.start<=x.end))add('OVERLAP','Two enrolments overlap in time. This can be valid dual study or a transfer. The issuing college must confirm.');
+ if([r.nri,r.oci,r.fn].filter(isY).length>1)add('NATSTATUS','More than one of NRI, OCI and foreign-national is marked. The institution should confirm which status applies.');
+ if(r.grade==='mismatch')add('GRADE','Semester 4 grade differs between the college record and the submitted record.');
+ if(r.source!=='attested')add('SOURCE','The source did not answer. Pending is not a rejection.');
+ else if(!S.sources.erp)add('SOURCE','Institution record system (mock) is offline. Pending is not a rejection.');
+ return f;
+}
+function outcome(r){const f=findings(r,S.records);return f.some(x=>x.level==='Review')?'Review':f.length?'Pending':'Checks passed';}
+function sevOf(f){const o={High:3,Medium:2,Pending:1};return f.reduce((m,x)=>o[x.sev]>o[m]?x.sev:m,'Pending');}
+function badge(txt,kind){return '<span class="badge badge-'+kind+'">'+esc(txt)+'</span>';}
+const outKind={'Checks passed':'success','Review':'error','Pending':'warning','Verified':'success','Matched':'success'};
+function cases(){return S.records.map(r=>({r,f:findings(r,S.records)})).filter(c=>c.f.length);}
+
+/* ---------- ledger (real SHA-256 chain, Ed25519 if the browser supports it) ---------- */
+async function initSigner(saved){
+ try{
+  if(saved&&saved.jwk&&saved.pubHex){
+   try{const pk=await crypto.subtle.importKey('jwk',saved.jwk,{name:'Ed25519'},true,['sign']);
+    const t=await hex2sig(pk);if(await edVerify(saved.pubHex,t,'check')){signer={privateKey:pk};pubHex=saved.pubHex;privJwk=saved.jwk;return true;}}catch(e){}
+  }
+  const kp=await crypto.subtle.generateKey({name:'Ed25519'},true,['sign','verify']);
+  signer=kp; pubHex=hex(await crypto.subtle.exportKey('raw',kp.publicKey));privJwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+ }catch(e){signer=null;pubHex='';privJwk=null;}
+ return false;
+}
+async function hex2sig(pk){return hex(await crypto.subtle.sign({name:'Ed25519'},pk,enc.encode('check')));}
+function unhex(h){return Uint8Array.from((h.match(/../g)||[]).map(x=>parseInt(x,16)));}
+async function edVerify(pubHexStr,sigHex,msg){
+ try{if(!sigHex||!pubHexStr)return false;
+  const k=await crypto.subtle.importKey('raw',unhex(pubHexStr),{name:'Ed25519'},false,['verify']);
+  return await crypto.subtle.verify({name:'Ed25519'},k,unhex(sigHex),enc.encode(msg));}catch(x){return false;}
+}
+async function edSign(privKey,msg){return hex(await crypto.subtle.sign({name:'Ed25519'},privKey,enc.encode(msg)));}
+async function selfTest(){
+ const out=[];const add=(n,exp,got)=>out.push({n,exp,got,pass:exp===got});
+ if(!signer){return [{n:'Ed25519 available in this browser',exp:true,got:false,pass:false}];}
+ const msg='demo-payload-'+Date.now();
+ const sig=await edSign(signer.privateKey,msg);
+ add('Public key (re-imported from its hex text) verifies a genuine signature',true,await edVerify(pubHex,sig,msg));
+ add('Altered payload is rejected',false,await edVerify(pubHex,sig,msg+'x'));
+ const other=await crypto.subtle.generateKey({name:'Ed25519'},true,['sign','verify']);
+ const otherPub=hex(await crypto.subtle.exportKey('raw',other.publicKey));
+ add('A different (wrong) public key is rejected',false,await edVerify(otherPub,sig,msg));
+ add('Signature made by a different key is rejected under this key',false,await edVerify(pubHex,await edSign(other.privateKey,msg),msg));
+ const flip=sig.slice(0,10)+(sig[10]==='0'?'1':'0')+sig.slice(11);
+ add('Altered signature bytes are rejected',false,await edVerify(pubHex,flip,msg));
+ add('Empty signature is rejected',false,await edVerify(pubHex,'',msg));
+ return out;
+}
+async function sha(s){return hex(await crypto.subtle.digest('SHA-256',enc.encode(s)));}
+async function entryHash(e){return sha(e.i+'|'+e.ts+'|'+e.action+'|'+e.detail+'|'+e.prev);}
+async function append(action,detail){
+ const prev=S.ledger.length?S.ledger[S.ledger.length-1].hash:'0'.repeat(64);
+ const e={i:S.ledger.length+1,ts:new Date().toISOString(),action,detail,prev,hash:'',sig:''};
+ e.hash=await entryHash(e);
+ if(signer){e.sig=await edSign(signer.privateKey,e.hash);}
+ S.ledger.push(e);
+}
+async function verifyChain(){
+ const out=[];let prev='0'.repeat(64);
+ for(const e of S.ledger){
+  const h=await entryHash(e);
+  const hashOk=h===e.hash, linkOk=e.prev===prev;
+  let sigOk=null;
+  if(signer){sigOk=await edVerify(pubHex,e.sig,e.hash);}
+  out.push({i:e.i,hashOk,linkOk,sigOk,ok:hashOk&&linkOk&&sigOk!==false});
+  prev=e.hash;
+ }
+ return out;
+}
+function chainOk(v){return v.every(x=>x.ok);}
+
+/* ---------- passport ---------- */
+function ppId(r){return 'VRF-2026-'+r.id.replace(/\D/g,'').padStart(4,'0');}
+function passport(r){
+ const f=findings(r,S.records);const has=c=>f.some(x=>x.code===c);
+ const checks=[];
+ const bad=!isRef(r.reference);
+ checks.push(!S.sources.apaar?{n:'Student reference',s:'Pending',d:'Mock APAAR source did not answer. Not marked invalid.'}:bad?{n:'Student reference',s:'Review',d:'Reference is not in the accepted format.'}:{n:'Student reference',s:'Matched',d:'Reference format accepted and matched in the mock APAAR source. A real check needs authorised APAAR access.'});
+ const enrolPending=r.source!=='attested'||!S.sources.erp;
+ checks.push(enrolPending?{n:'Institutional enrolment',s:'Pending',d:'Mock college record source did not answer. Not marked invalid.'}:(has('OVERLAP')||has('DUPLICATE')||has('INTAKE'))?{n:'Institutional enrolment',s:'Review',d:'Enrolment raised a flag: '+f.filter(x=>['OVERLAP','DUPLICATE','INTAKE'].includes(x.code)).map(x=>x.code).join(', ')+'. A case is open.'}:{n:'Institutional enrolment',s:'Verified',d:r.institution+': active, mock source.'});
+ checks.push(!S.sources.erp?{n:'Academic record',s:'Pending',d:'Mock college record source did not answer.'}:has('GRADE')?{n:'Academic record',s:'Review',d:'Semester 4 grade differs. Case routed to '+r.institution+'.'}:{n:'Academic record',s:'Verified',d:'Matches the mock college record.'});
+ checks.push(!S.sources.nad?{n:'Award (mock NAD)',s:'Pending',d:'Source response awaited. Not marked invalid.'}:{n:'Award (mock NAD)',s:'Verified',d:'No award conflict in the mock source.'});
+ const st=checks.some(c=>c.s==='Review')?'Review':checks.some(c=>c.s==='Pending')?'Pending':'Verified';
+ const cs=S.consent[r.reference];
+ return {id:ppId(r),r,checks,status:st,purpose:r.purpose==='transfer'?'Transfer':'Admission',policy:'v2.1 (demo)',consentRef:'C-'+r.reference.replace(/\D/g,''),consent:cs};
+}
+function ppHtml(p,chainState){
+ const failed=chainState===false;const shown=failed?'NOT VERIFIED':p.status.toUpperCase();
+ const head=S.ledger.length?S.ledger[S.ledger.length-1].hash:'';
+ let h='<div style="border:1px solid var(--slate-300); border-radius:12px; overflow:hidden;">';
+ h+='<div style="background:var(--slate-900); color:#fff; padding:12px 16px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;"><div><div style="font-size:13px; letter-spacing:.08em; opacity:.8;">VERIFICATION PASSPORT (SYNTHETIC SAMPLE)</div><div style="font-family:var(--font-mono); font-size:16px;">'+esc(p.id)+' | '+esc(p.purpose)+'</div></div>'+badge(shown,failed?'error':outKind[p.status])+'</div>';
+ h+='<div style="padding:14px 16px;">';
+ if(failed)h+='<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px; margin-bottom:10px; font-size:15px;"><strong>Integrity check failed.</strong> The evidence ledger or a signature does not verify, so this Passport is NOT VERIFIED whatever the individual checks below say. Underlying record result (not trusted): '+esc(p.status)+'.</div>';
+ h+='<div style="font-size:14px; color:var(--slate-600); margin-bottom:8px;">'+esc(p.r.student)+' &middot; '+esc(p.r.reference)+' &middot; '+esc(p.r.institution)+', '+esc(p.r.programme)+' '+esc(p.r.year)+'</div>';
+ p.checks.forEach(c=>{h+='<div style="display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--slate-200); align-items:flex-start;"><div><strong style="font-size:15px;">'+esc(c.n)+'</strong><div style="font-size:14px; color:var(--slate-600);">'+esc(c.d)+'</div></div><div>'+(failed?badge('UNTRUSTED ('+c.s.toUpperCase()+')','neutral'):badge(c.s.toUpperCase(),outKind[c.s]||'neutral'))+'</div></div>';});
+ h+='<div style="font-size:13px; color:var(--slate-600); border-top:1px solid var(--slate-200); padding-top:8px; font-family:var(--font-mono); word-break:break-all;">Policy '+esc(p.policy)+' | consent ref '+esc(p.consentRef)+' | ledger head '+esc(short(head))+(failed?' | INTEGRITY CHECK FAILED':'')+'</div>';
+ h+='</div></div>';
+ return h;
+}
+
+/* ---------- rendering ---------- */
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>{t.style.display='none';},4500);}
+function renderMetrics(){
+ const caps=POL.reduce((a,p)=>a+p.cap,0);
+ const cs=cases();const rev=cs.filter(c=>c.f.some(x=>x.level==='Review')).length;const pen=cs.length-rev;
+ const out={'Checks passed':0,'Review':0,'Pending':0};S.records.forEach(r=>{out[outcome(r)]++;});
+ const n=S.records.length;
+ const card=(t,v,foot,color)=>'<div class="metric-card"><div class="metric-header"><span class="metric-title">'+t+'</span></div><div class="metric-value" style="color:'+color+';">'+v+'</div><div class="metric-footer">'+foot+'</div></div>';
+ $('metrics').innerHTML=
+  card('Synthetic approved caps (total)',caps,'Sum of the three programme caps',' var(--slate-900)')+
+  card('Records on file',n,'Submitted: '+n+' against caps totalling '+caps,'var(--slate-900)')+
+  card('Cases needing review',rev,'Of '+n+' records. Pending: '+pen,rev?'#b91c1c':'#15803d')+
+  card('Records passing all checks',out['Checks passed'],'Review '+out.Review+' &middot; Pending '+out.Pending,'#15803d');
+ const sev={High:0,Medium:0,Pending:0};cs.forEach(c=>{sev[sevOf(c.f)]++;});
+ const bar=(l,v,col)=>'<div style="margin-bottom:12px;"><div style="display:flex; justify-content:space-between; font-size:15px;"><span>'+l+'</span><strong>'+v+'</strong></div><div class="progress-track"><div class="progress-fill" style="width:'+(cs.length?Math.round(v/cs.length*100):0)+'%; background:'+col+';"></div></div></div>';
+ $('sevBox').innerHTML=(cs.length?'':'<p style="font-size:15px; color:var(--slate-600);">No open cases.</p>')+bar('High',sev.High,'#ef4444')+bar('Medium',sev.Medium,'#f59e0b')+bar('Pending (source did not answer)',sev.Pending,'#94a3b8')+'<p style="font-size:14px; color:var(--slate-600);">Severity is the highest flag on a record. High: intake over cap, duplicate, overlap. Medium: data errors, grade mismatch. Case total: '+cs.length+'.</p>';
+ $('cohortBody').innerHTML=POL.map(p=>{const r=cohRow(p);const over=r.reg>p.cap||r.sup>p.sup;const st=over?badge('Over allowance','error'):r.reg===p.cap?badge('At intake','info'):badge('Within intake','success');return '<tr><td>'+esc(p.inst)+'</td><td>'+esc(p.prog)+'</td><td>'+p.year+'</td><td>'+p.cap+'</td><td>'+p.sup+'</td><td>'+r.reg+'</td><td>'+r.sup+'</td><td>'+r.nri+' / '+r.oci+' / '+r.fn+'</td><td>'+st+'</td></tr>';}).join('');
+ $('bOverview').textContent=rev?rev+' review':'Clear';$('bOverview').className='tab-badge'+(rev?' alert':'');
+ $('bRes').textContent=cs.length?String(cs.length):'0';$('bRes').className='tab-badge'+(cs.length?' alert':'');
+ const off=SOURCES.filter(s=>!S.sources[s.k]).length;$('bSrc').textContent=off?off+' offline':'All online';$('bSrc').className='tab-badge'+(off?' alert':'');
+}
+function cohRow(p){const c=S.records.filter(x=>x.institution===p.inst&&x.programme===p.prog&&x.year===p.year);
+ return {reg:c.filter(x=>x.seat!=='Supernumerary').length,sup:c.filter(x=>x.seat==='Supernumerary').length,sup2:c.filter(x=>x.seat==='Supernumerary').length,nri:c.filter(x=>isY(x.nri)).length,oci:c.filter(x=>isY(x.oci)).length,fn:c.filter(x=>isY(x.fn)).length,flagged:c.filter(x=>findings(x,S.records).length).length,review:c.filter(x=>outcome(x)==='Review').length,pending:c.filter(x=>outcome(x)==='Pending').length,n:c.length};}
+function stateOf(id){return S.state[id]||'Open';}
+function renderRes(){
+ const cs=cases();
+ $('resCount').textContent=cs.length+' open';
+ $('resBody').innerHTML=cs.length?cs.map(({r,f})=>{
+  const st=stateOf(r.id);const codes=[...new Set(f.map(x=>x.code))];
+  let act='';
+  if(st==='Open')act+='<button class="btn btn-outline" data-act="request" data-id="'+esc(r.id)+'" type="button">Request confirmation</button> ';
+  if(st==='Awaiting college'&&codes.some(c=>CONF.includes(c)))act+='<button class="btn btn-success" data-act="confirm" data-id="'+esc(r.id)+'" type="button">College confirms</button> ';
+  if(codes.includes('SOURCE')&&S.sources.erp)act+='<button class="btn btn-outline" data-act="retry" data-id="'+esc(r.id)+'" type="button">Retry source</button> ';
+  if(codes.includes('CATEGORY'))act+='<select data-cat="'+esc(r.id)+'" aria-label="Category"><option value="">Category</option>'+CATS.map(c=>'<option>'+c+'</option>').join('')+'</select> <button class="btn btn-outline" data-act="cat" data-id="'+esc(r.id)+'" type="button">Apply correction</button> ';
+  if(codes.some(c=>c==='INTAKE'||c==='DUPLICATE'))act+='<button class="btn btn-outline" data-act="return" data-id="'+esc(r.id)+'" type="button">Return to institution</button>';
+  if(!act)act='<span style="font-size:14px; color:var(--slate-600);">Awaiting a source or an officer decision</span>';
+  const flags=f.map(x=>'<div style="font-size:14px; margin-bottom:6px;">'+badge(x.code,x.level==='Review'?'error':'warning')+' '+esc(x.msg)+'<div style="color:var(--slate-600);">'+esc(FIX[x.code]||'')+'</div></div>').join('');
+  return '<tr><td class="mono-cell" style="font-family:var(--font-mono);">CASE-'+esc(r.id)+'</td><td>'+esc(r.student)+'<div style="font-size:13px; color:var(--slate-600);">'+esc(r.institution)+'</div></td><td>'+flags+'</td><td>'+badge(sevOf(f),sevOf(f)==='High'?'error':sevOf(f)==='Medium'?'warning':'neutral')+'<div style="font-size:14px; margin-top:4px;">Risk '+riskOf(f)+'/100</div></td><td>'+esc(st)+'</td><td>'+act+'</td></tr>';
+ }).join(''):'<tr><td colspan="6" style="text-align:center; color:var(--slate-600); padding:18px;">No open cases.</td></tr>';
+ $('resNote').textContent='Risk score = 40 per High flag, 20 per Medium, 5 per Pending, capped at 100. It is a transparent rule, not a trained model. '+(Object.keys(S.resolved).length?'Resolved so far in this session: '+Object.keys(S.resolved).length+' record(s). See the ledger for the steps.':'');
+}
+function csvCell(v){let t=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
+function dl(name,text){const u=URL.createObjectURL(new Blob([text],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),500);}
+function repRows(){const keys=POL.map(p=>({inst:p.inst,prog:p.prog,year:p.year,cap:p.cap,sup:p.sup,spec:p.spec}));
+ S.records.forEach(r=>{if(!keys.some(k=>k.inst===r.institution&&k.prog===r.programme&&k.year===r.year))keys.push({inst:r.institution,prog:r.programme,year:r.year,cap:'n/a',sup:'n/a',spec:'n/a'});});
+ return keys.map(k=>{const c=cohRow({inst:k.inst,prog:k.prog,year:k.year});return Object.assign({},c,{inst:k.inst,prog:k.prog,year:k.year,cap:k.cap,sup:k.sup,spec:k.spec,sup2:c.sup2});});}
+function renderReports(){
+ const inst=role==='institution';
+ $('repIntro').textContent=inst?'Counts come from the records on file. Flagged cases list student names for the registrar only.':'Aggregate view: counts only, no student names.';
+ $('repBody').innerHTML=repRows().map(r=>'<tr><td>'+esc(r.inst)+'</td><td>'+esc(r.prog)+'</td><td>'+esc(r.year)+'</td><td>'+r.cap+'</td><td>'+r.sup+'</td><td>'+r.reg+'</td><td>'+r.sup2+'</td><td>'+r.nri+'</td><td>'+r.oci+'</td><td>'+r.fn+'</td><td>'+r.review+'</td><td>'+r.pending+'</td></tr>').join('');
+ const cs=cases();
+ $('repCases').innerHTML=cs.length?cs.map(({r,f})=>'<tr><td style="font-family:var(--font-mono);">CASE-'+esc(r.id)+'</td><td>'+(inst?esc(r.student):'(hidden in this view)')+'</td><td>'+[...new Set(f.map(x=>x.code))].map(c=>badge(c,'neutral')).join(' ')+'</td><td>'+riskOf(f)+'/100</td></tr>').join(''):'<tr><td colspan="4" style="text-align:center; color:var(--slate-600);">No flagged cases.</td></tr>';
+ $('dlCases').style.display=inst?'':'none';
+ $('polBody').innerHTML=POL.map((p,i)=>'<tr><td>'+esc(p.inst)+'</td><td>'+esc(p.prog)+'</td>'+['cap','sup','spec'].map(k=>'<td><input type="number" min="0" max="999" data-pol="'+i+':'+k+'" value="'+p[k]+'" aria-label="'+k+' for '+esc(p.inst)+'" style="width:84px; padding:6px 8px; font-size:16px; border:1px solid var(--slate-300); border-radius:6px;"></td>').join('')+'</tr>').join('');
+}
+function reportCsv(){const h=['institution','programme','year','approved_intake','supernumerary_allowance','regular_enrolled','supernumerary_enrolled','nri','oci','fn','needs_review','pending'];
+ return h.join(',')+'\n'+repRows().map(r=>[r.inst,r.prog,r.year,r.cap,r.sup,r.reg,r.sup2,r.nri,r.oci,r.fn,r.review,r.pending].map(csvCell).join(',')).join('\n')+'\n';}
+function casesCsv(){return 'case,student,institution,programme,flags,risk\n'+cases().map(({r,f})=>['CASE-'+r.id,r.student,r.institution,r.programme,[...new Set(f.map(x=>x.code))].join(' '),riskOf(f)].map(csvCell).join(',')).join('\n')+'\n';}
+async function certificate(){
+ const box=$('certBox');if(role==='verifier'){box.innerHTML='';toast('Use the lookup for the verifier view.');return;}
+ const sel=role==='student'?(S.records.find(x=>x.student==='Isha Demo')||S.records[0]).id:($('ppSel')?$('ppSel').value:S.records[0].id);
+ const r=S.records.find(x=>x.id===sel);const p=passport(r);const v=await verifyChain();
+ const no=m=>{box.innerHTML='<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px; font-size:16px;">'+badge('NOT ISSUED','warning')+' '+esc(m)+'</div>';};
+ if(!chainOk(v))return no('The evidence ledger or a signature does not verify, so no certificate preview is produced.');
+ const c=S.consent[r.reference];if(!c||!c.active)return no('Consent for this purpose is not active.');
+ if(p.status!=='Verified')return no('Passport status is '+p.status+'. A certificate preview is produced only for a Verified Passport.');
+ const head=S.ledger.length?S.ledger[S.ledger.length-1].hash:'';
+ const code=(await sha(p.id+'|'+head)).slice(0,16).toUpperCase().replace(/(.{4})/g,'$1 ').trim();
+ box.innerHTML='<div id="certDoc" style="border:3px double var(--slate-700); border-radius:8px; padding:22px; background:#fff;"><div style="text-align:center; font-size:15px; letter-spacing:.1em; color:#b91c1c; font-weight:700;">SAMPLE CERTIFICATE - NOT AN OFFICIAL DOCUMENT</div><h3 style="text-align:center; margin:10px 0 14px; font-size:20px;">Certificate of enrolment (synthetic)</h3><table style="width:100%; font-size:16px;"><tbody><tr><td style="padding:4px 0;">Student</td><td><strong>'+esc(r.student)+'</strong></td></tr><tr><td style="padding:4px 0;">Student ID</td><td><strong>'+esc(r.id)+'</strong></td></tr><tr><td style="padding:4px 0;">APAAR ID (synthetic)</td><td><strong style="font-family:var(--font-mono);">'+esc(r.reference)+'</strong></td></tr><tr><td style="padding:4px 0;">Programme</td><td>'+esc(r.programme)+', '+esc(r.year)+'</td></tr><tr><td style="padding:4px 0;">Institution</td><td>'+esc(r.institution)+' (fictional)</td></tr><tr><td style="padding:4px 0;">Passport ID</td><td style="font-family:var(--font-mono);">'+esc(p.id)+'</td></tr><tr><td style="padding:4px 0;">Verification code</td><td style="font-family:var(--font-mono);">'+esc(code)+'</td></tr></tbody></table><p style="font-size:15px; color:var(--slate-600); margin-top:12px;">To check it, enter the Passport ID in the Verification Passport lookup. A QR code could carry the same reference. QR drawing is not part of this prototype. This sample has no legal standing and no issuing authority.</p></div>';
+}
+function printOnly(cls){document.body.classList.add(cls);setTimeout(()=>{try{window.print();}catch(e){}document.body.classList.remove(cls);},50);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({S:S,POL:POL,pubHex:pubHex,jwk:privJwk}));}catch(e){}}
+function loadSaved(){try{const t=localStorage.getItem(KEY);if(!t)return null;const o=JSON.parse(t);if(o&&o.S&&Array.isArray(o.S.records)&&Array.isArray(o.S.ledger)&&Array.isArray(o.POL))return o;}catch(e){}return null;}
+function ppTargets(){return S.records.slice();}
+async function renderPassport(){
+ let list=ppTargets();let sel=$('ppSel')?$('ppSel').value:'';
+ if(role==='student'){const r=S.records.find(x=>x.student==='Isha Demo')||S.records[0];list=[r];sel=r.id;}
+ $('certBtns').style.display=role==='verifier'?'none':'flex';if(role==='verifier')$('certBox').innerHTML='';
+ if(role==='verifier'){$('ppPick').innerHTML='';$('ppCard').innerHTML='<p style="font-size:15px; color:var(--slate-600);">Use the lookup box to check a Passport ID. Sample ID: <span style="font-family:var(--font-mono);">VRF-2026-0007</span>.</p>';return;}
+ if(!sel||!list.find(x=>x.id===sel))sel=list[0].id;
+ $('ppPick').innerHTML=role==='student'?'':'<label for="ppSel" style="font-size:14px; font-weight:700;">Student record</label> <select id="ppSel" style="margin-left:6px;">'+list.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===sel?' selected':'')+'>'+esc(r.id+' - '+r.student+' ('+r.purpose+')')+'</option>').join('')+'</select>';
+ const r=list.find(x=>x.id===sel);const p=passport(r);
+ if(role==='student'||true){const sl=$('ppSel');if(sl)sl.onchange=()=>{renderPassport();};}
+ const vv=await verifyChain();$('ppCard').innerHTML=ppHtml(p,chainOk(vv));
+}
+async function lookup(){
+ const id=$('ppId').value.trim();const box=$('ppLookupBox');
+ const r=S.records.find(x=>ppId(x)===id);
+ if(!r){box.innerHTML='<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:12px;">'+badge('NOT FOUND','error')+' <span style="font-size:15px;">No Passport with that ID in this demo. Nothing was verified.</span></div>';return;}
+ const c=S.consent[r.reference];
+ if(!c||!c.active){box.innerHTML='<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px;">'+badge('NOT VERIFIED','warning')+' <span style="font-size:15px;">Consent for this purpose is not active, so no result is shown.</span></div>';return;}
+ const v=await verifyChain();const ok=chainOk(v);
+ box.innerHTML=ppHtml(passport(r),ok);
+}
+function renderConsent(){
+ const refs=[...new Set(S.records.map(r=>r.reference))];
+ let list=refs;if(role==='student')list=refs.filter(x=>S.records.some(r=>r.reference===x&&r.student==='Isha Demo'));
+ $('consBody').innerHTML=list.map(ref=>{const c=S.consent[ref]||{active:false,purpose:'admission',expires:'-'};const rr=S.records.find(r=>r.reference===ref);
+  return '<tr><td style="font-family:var(--font-mono);">'+esc(ref.slice(0,6))+'***</td><td>'+esc(c.purpose)+'</td><td>'+esc(c.expires)+'</td><td>'+(c.active?badge('Active','success'):badge('Withdrawn','warning'))+'</td><td><button class="btn btn-outline" data-cons="'+esc(ref)+'" type="button">'+(c.active?'Withdraw':'Grant again')+'</button> <button class="btn btn-outline" data-corr="'+esc(ref)+'" type="button">Request correction</button></td></tr>';}).join('');
+}
+function renderSources(){
+ $('srcBody').innerHTML=SOURCES.map(s=>'<tr><td><strong>'+esc(s.name)+'</strong></td><td style="font-size:14px;">'+esc(s.what)+'</td><td style="font-size:14px;">'+esc(s.use)+'</td><td>'+(S.sources[s.k]?badge('Online (mock)','success'):badge('Offline (simulated)','warning'))+'</td><td><button class="btn btn-outline" data-src="'+s.k+'" type="button">'+(S.sources[s.k]?'Take offline':'Bring online')+'</button></td></tr>').join('');
+}
+async function renderLedger(){
+ const v=await verifyChain();const ok=chainOk(v);
+ const st=$('ledgerStatus');st.textContent=ok?'Chain verified':'Chain broken';st.className='badge '+(ok?'badge-success':'badge-error');
+ $('bLedger').textContent=ok?'Verified':'Broken';$('bLedger').className='tab-badge'+(ok?'':' alert');
+ $('ledgerInfo').innerHTML='Each entry holds the SHA-256 hash of its contents and the previous hash. '+(signer?'Each hash is also signed with Ed25519 (WebCrypto). The signing key is a demo key created in this browser and kept in its local storage, so it proves integrity inside this demo only and carries no authority. Reset demo data creates a new one. Public key: <span style="font-family:var(--font-mono);">'+esc(short(pubHex))+'</span>.':'This browser does not support Ed25519 signing, so only the hash chain is shown.');
+ $('chain').innerHTML=S.ledger.map((e,k)=>{const x=v[k];const bad=!x.ok;
+  return '<div class="hash-block" style="'+(bad?'border-color:#fecaca; background:#fef2f2;':'')+'"><div class="block-header"><span class="block-index">Entry '+e.i+' &middot; '+esc(e.action)+'</span><span class="block-timestamp">'+esc(e.ts.slice(11,19))+' UTC</span></div><div style="font-size:14px; margin:6px 0;">'+esc(e.detail)+'</div><div class="hash-row"><span class="hash-tag">Prev:</span><span class="hash-val">'+esc(short(e.prev))+'</span></div><div class="hash-row"><span class="hash-tag">SHA-256:</span><span class="hash-val" style="color:'+(x.hashOk?'#059669':'#dc2626')+'; font-weight:700;">'+esc(short(e.hash))+'</span></div><div style="font-size:13px; margin-top:4px;">Hash '+(x.hashOk?'matches':'does NOT match')+' contents &middot; link '+(x.linkOk?'ok':'BROKEN')+(x.sigOk===null?'':' &middot; signature '+(x.sigOk?'valid':'INVALID'))+'</div></div>';}).join('');
+ $('btnTamper').style.display=S.tamper?'none':'inline-flex';$('btnRestore').style.display=S.tamper?'inline-flex':'none';
+}
+function applyRole(){
+ const R=ROLES[role];
+ document.querySelectorAll('#tabNav .tab-btn').forEach(b=>{b.style.display=R.tabs.includes(b.dataset.tab)?'':'none';});
+ $('roleNote').firstElementChild.textContent=R.note;
+ if(!R.tabs.includes(tab))tab=R.tabs[0];
+ show(tab);
+}
+function show(t){
+ tab=t;
+ document.querySelectorAll('.tab-panel-content').forEach(p=>{p.style.display=p.id==='tab-'+t?'block':'none';});
+ document.querySelectorAll('#tabNav .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+ renderAll();
+}
+async function renderAll(){
+ renderMetrics();
+ if(tab==='resolution')renderRes();
+ if(tab==='reports')renderReports();
+ if(tab==='passport')renderPassport();
+ if(tab==='consent')renderConsent();
+ if(tab==='sources')renderSources();
+ if(tab==='ledger')await renderLedger();
+ const v=await verifyChain();$('bLedger').textContent=chainOk(v)?'Verified':'Broken';$('bLedger').className='tab-badge'+(chainOk(v)?'':' alert');
+ save();
+}
+
+/* ---------- csv ---------- */
+function parseCsv(input){
+ const rows=[];let row=[],cell='',q=false;
+ for(let i=0;i<input.length;i++){const c=input[i];
+  if(c==='"'){if(q&&input[i+1]==='"'){cell+='"';i++;}else q=!q;}
+  else if(c===','&&!q){row.push(cell.trim());cell='';}
+  else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&input[i+1]==='\n')i++;row.push(cell.trim());if(row.some(Boolean))rows.push(row);row=[];cell='';}
+  else cell+=c;}
+ if(q)throw new Error('The CSV has an unclosed quoted field.');
+ row.push(cell.trim());if(row.some(Boolean))rows.push(row);return rows;
+}
+function importCsv(text){
+ const rows=parseCsv(text.replace(/^\uFEFF/,''));
+ if(rows.length<2)throw new Error('Include a header row and at least one data row.');
+ const h=rows[0].map(x=>x.toLowerCase());
+ const miss=HEAD.filter(x=>!h.includes(x));
+ if(miss.length)throw new Error('Missing headers: '+miss.join(', '));
+ if(rows.length>201)throw new Error('Demo limit: 200 rows per batch.');
+ const ids=new Set(S.records.map(x=>x.id));const acc=[],rej=[];
+ rows.slice(1).forEach((v,i)=>{
+  if(v.length!==h.length){rej.push('Row '+(i+2)+': column count does not match the header.');return;}
+  const r={grade:'ok',purpose:'admission',seat:'Regular',nri:'',oci:'',fn:''};HEAD.forEach(k=>{r[k]=v[h.indexOf(k)]||'';});
+  const sv=h.includes('seat')?(v[h.indexOf('seat')]||'').trim():'';
+  if(sv){if(/^regular$/i.test(sv))r.seat='Regular';else if(/^supernumerary$/i.test(sv))r.seat='Supernumerary';else{rej.push('Row '+(i+2)+': seat must be Regular or Supernumerary.');return;}}
+  let badFlag=false;['nri','oci','fn'].forEach(k=>{if(!h.includes(k))return;const x=(v[h.indexOf(k)]||'').trim();if(x===''||/^(n|no|false|0)$/i.test(x))r[k]='';else if(isY(x))r[k]='Y';else badFlag=true;});
+  if(badFlag){rej.push('Row '+(i+2)+': nri, oci and fn must be Y or N.');return;}
+  if(!r.id||!r.student||!r.reference||!r.institution||!r.programme||!r.year){rej.push('Row '+(i+2)+': a required field is empty.');return;}
+  if(ids.has(r.id)){rej.push('Row '+(i+2)+': '+r.id+' already exists, so it was skipped.');return;}
+  ids.add(r.id);acc.push(r);
+ });
+ return {acc,rej};
+}
+const SAMPLES={
+ clean:'id,student,reference,institution,programme,year,category,start,end,source\nB-101,Tara Demo,DEMO-2001,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested\nB-102,Yash Demo,DEMO-2002,Demo Technical Institute,Mechanical,2026-27,SC,2026-08-01,2027-06-30,attested',
+ overcap:'id,student,reference,institution,programme,year,category,start,end,source\nB-201,Noor Demo,DEMO-2011,Demo College North,Computer Science,2026-27,General,2026-08-01,2027-06-30,attested\nB-202,Ravi Demo,DEMO-2012,Demo College North,Computer Science,2026-27,OBC,2026-08-01,2027-06-30,attested',
+ messy:'id,student,reference,institution,programme,year,category,start,end,source\nB-301,Sana Demo,DEMO-2021,Demo College South,Computer Science,2026-27,,2026-08-01,2027-06-30,attested\nB-302,Dev Demo,12345,Demo College South,Computer Science,2026-27,General,2027-06-30,2026-08-01,attested\nB-303,,DEMO-2023,Demo College South,Computer Science,2026-27,General,2026-08-01,2027-06-30,attested\nB-304,Mini Demo,DEMO-2024,Demo College South,Computer Science,2026-27,General,2026-08-01',
+ special:'id,student,reference,institution,programme,year,category,start,end,source,seat,nri,oci,fn\nS-401,Aarav Demo,999900000401,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,Y,N,N\nS-402,Bela Demo,999900000402,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,N,Y,N\nS-403,Chen Demo,999900000403,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Supernumerary,N,N,Y\nS-404,Dara Demo,999900000404,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Supernumerary,N,N,N\nS-405,Esha Demo,999900000405,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,Y,Y,N'
+};
+function runCheck(){
+ const box=$('batchResult');pendingBatch=null;$('commitBatch').disabled=true;
+ let res;try{res=importCsv($('csvText').value);}catch(e){box.innerHTML='<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:12px; font-size:15px;">'+badge('CANNOT READ','error')+' '+esc(e.message)+'</div>';return;}
+ const all=S.records.concat(res.acc);
+ let h='<div style="font-size:15px; margin-bottom:8px;"><strong>'+res.acc.length+'</strong> row(s) readable, <strong>'+res.rej.length+'</strong> skipped. Rule check below is against the current demo records plus this batch.</div>';
+ if(res.rej.length)h+='<ul style="font-size:14px; color:#b91c1c; margin:0 0 10px 18px;">'+res.rej.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ if(res.acc.length){
+  const saved=S.records;S.records=all;
+  h+='<div class="table-container"><table><thead><tr><th>Row</th><th>Student</th><th>Result</th><th>Flags</th></tr></thead><tbody>'+res.acc.map(r=>{const f=findings(r,all);const o=f.some(x=>x.level==='Review')?'Review':f.length?'Pending':'Checks passed';return '<tr><td>'+esc(r.id)+'</td><td>'+esc(r.student)+'</td><td>'+badge(o,outKind[o])+'</td><td style="font-size:14px;">'+(f.map(x=>esc(x.code+': '+x.msg)).join('<br>')||'None')+'</td></tr>';}).join('')+'</tbody></table></div>';
+  S.records=saved;
+  pendingBatch=res.acc;$('commitBatch').disabled=false;
+ }
+ box.innerHTML=h;
+}
+async function commit(){
+ if(!pendingBatch)return;
+ pendingBatch.forEach(r=>{S.records.push(r);if(!S.consent[r.reference])S.consent[r.reference]={active:true,purpose:'admission',expires:'2027-06-30'};});
+ await append('BATCH',pendingBatch.length+' synthetic row(s) added from CSV intake');
+ const n=pendingBatch.length;pendingBatch=null;$('commitBatch').disabled=true;$('batchResult').innerHTML='';
+ toast(n+' row(s) added. See Overview and Resolution Desk for the results.');renderAll();
+}
+
+/* ---------- actions ---------- */
+async function onRes(e){
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const id=b.dataset.id;const r=S.records.find(x=>x.id===id);const act=b.dataset.act;
+ if(act==='request'){S.state[id]='Awaiting college';await append('REQUEST','Confirmation requested from '+r.institution+' for '+id);toast('Confirmation requested from '+r.institution+'.');}
+ if(act==='confirm'){
+  const before=findings(r,S.records).map(x=>x.code);
+  const fixed=[...new Set(before.filter(c=>CONF.includes(c)))];
+  S.resolved[id]=S.resolved[id]||{};fixed.forEach(c=>{S.resolved[id][c]=true;});
+  const left=findings(r,S.records).map(x=>x.code);
+  S.state[id]=left.length?'Awaiting college':'Resolved';
+  await append('CONFIRMED',r.institution+' mock confirmation for '+id+' resolved '+(fixed.join(', ')||'nothing')+(left.length?'; still open: '+[...new Set(left)].join(', '):'')+'.');
+  toast(left.length?'Mock college confirmation resolved '+fixed.join(', ')+'. Still open: '+[...new Set(left)].join(', ')+'.':'Mock college confirmation resolved '+fixed.join(', ')+'. Passport '+ppId(r)+' is now '+passport(r).status+'.');
+ }
+ if(act==='retry'){r.source='attested';await append('RETRY','Source retried for '+id+' and answered (mock)');toast('Source answered. Record re-checked.');}
+ if(act==='cat'){const v=document.querySelector('select[data-cat="'+CSS.escape(id)+'"]').value;if(!v){toast('Pick a category first.');return;}r.category=v;await append('CORRECTED','Category corrected for '+id);toast('Correction applied and re-checked.');}
+ if(act==='return'){S.state[id]='Returned to institution';await append('RETURNED',id+' returned to the institution for a decision. Not rejected.');toast('Returned to the institution. It stays flagged until an officer decides.');}
+ renderAll();
+}
+async function scenario(n){
+ fresh(n);signer&&0;
+ await append('GENESIS','Demo ledger started');
+ await append('LOAD','Scenario "'+n+'" loaded with '+S.records.length+' synthetic records');
+ await append('CHECK','Rules run on all records');
+ if(n==='tamper'){await tamper();}
+ if(n==='outage'){await append('SOURCE','Mock institution record source set offline');}
+ show(role==='regulator'&&['intake','resolution','passport','sources'].includes(tab)?'overview':tab);
+ const msgs={clean:'Clean cohort loaded: every record passes.',overcap:'One record over the cap: it goes to review, nothing is rejected.',dual:'Same student enrolled in two places at once: both records go to the Resolution Desk.',transfer:'Transfer: no overlap, but a grade differs, so it goes to the college.',outage:'College record source offline: every record is Pending, not rejected.',tamper:'Ledger entry 3 altered. Open the Evidence ledger tab to see the chain fail.'};
+ toast(msgs[n]);
+}
+async function tamper(){
+ if(S.ledger.length<3)return;S.tamper={i:2,detail:S.ledger[2].detail};S.ledger[2].detail+=' (altered after the fact)';
+ await renderAll();
+}
+async function untamper(){if(!S.tamper)return;S.ledger[S.tamper.i].detail=S.tamper.detail;S.tamper=null;await renderAll();}
+
+/* ---------- tour ---------- */
+const TOUR=[
+ {role:'regulator',tab:'overview',t:'Regulator view',x:'Aggregate counts only. Caps, records and open cases are computed from the data on the page.'},
+ {role:'institution',tab:'intake',t:'Intake',x:'Upload or paste a CSV. Try the messy sample to see row errors, then the over-cap sample.'},
+ {role:'institution',tab:'resolution',t:'Resolution Desk',x:'Request confirmation from the college, record its answer, and the record is re-checked.'},
+ {role:'institution',tab:'reports',t:'Reports and assumptions',x:'Admissions by programme with intake, supernumerary and NRI, OCI, FN counts. Download CSV, and edit the demo policy numbers to see flags change.'},
+ {role:'institution',tab:'passport',t:'Verification Passport',x:'Each check shows Verified, Review or Pending. A source outage gives Pending, never invalid.'},
+ {role:'verifier',tab:'passport',t:'Verifier lookup',x:'Look up VRF-2026-0007. Withdraw consent as the student, then look up again.'},
+ {role:'institution',tab:'ledger',t:'Evidence ledger',x:'Simulate tampering with entry 3 and see the SHA-256 chain and signatures fail.'}];
+function tourGo(i){
+ if(i>=TOUR.length){tourStop();return;}
+ tourStep=i;const s=TOUR[i];role=s.role;$('roleSelector').value=role;tab=s.tab;applyRole();show(s.tab);
+ $('tourCard').style.display='block';$('tourTitle').textContent='Step '+(i+1)+' of '+TOUR.length+': '+s.t;$('tourText').textContent=s.x;$('tourNext').textContent=i===TOUR.length-1?'Finish':'Next';
+}
+function tourStop(){tourStep=-1;$('tourCard').style.display='none';}
+
+/* ---------- wiring ---------- */
+function resetDemo(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}
+async function runSelfTest(){
+ const r=await selfTest();
+ $('selfTestOut').innerHTML='<div style="border:1px solid var(--slate-300); border-radius:8px; padding:10px;"><strong>Ed25519 self-test (demo key, this browser)</strong>'+r.map(x=>'<div>'+badge(x.pass?'PASS':'FAIL',x.pass?'success':'error')+' '+esc(x.n)+' (expected '+(x.exp?'accept':'reject')+', got '+(x.got?'accept':'reject')+')</div>').join('')+'<div style="margin-top:6px; color:var(--slate-600);">This shows the signature check works with the public key alone. It says nothing about any real issuer or authority.</div></div>';
+ window.__selfTest=r;
+}
+function wire(){
+ $('btnSelfTest').addEventListener('click',runSelfTest);
+ $('btnReset').addEventListener('click',resetDemo);
+ $('dlReport').addEventListener('click',()=>dl('admissions_report.csv',reportCsv()));
+ $('dlCases').addEventListener('click',()=>dl('flagged_cases.csv',casesCsv()));
+ $('printReport').addEventListener('click',()=>printOnly('print-report'));
+ $('btnCert').addEventListener('click',certificate);
+ $('btnCertPrint').addEventListener('click',()=>{if(!$('certDoc')){toast('Preview the certificate first.');return;}printOnly('print-cert');});
+ $('polApply').addEventListener('click',async()=>{let bad=false;document.querySelectorAll('[data-pol]').forEach(i=>{const [n,k]=i.dataset.pol.split(':');const v=parseInt(i.value,10);if(!Number.isInteger(v)||v<0||v>999){bad=true;return;}POL[+n][k]=v;});if(bad){toast('Use whole numbers from 0 to 999.');return;}await append('POLICY','Demo policy assumptions changed: '+POL.map(p=>p.inst+' '+p.cap+'/'+p.sup+'/'+p.spec).join('; '));toast('Assumptions applied. Counts and flags recalculated.');renderAll();});
+ $('tabNav').addEventListener('click',e=>{const b=e.target.closest('.tab-btn');if(b)show(b.dataset.tab);});
+ $('roleSelector').addEventListener('change',e=>{role=e.target.value;applyRole();});
+ $('scenarioButtons').addEventListener('click',e=>{const b=e.target.closest('button[data-sc]');if(b)scenario(b.dataset.sc);});
+ document.querySelectorAll('[data-sample]').forEach(b=>b.addEventListener('click',()=>{$('csvText').value=SAMPLES[b.dataset.sample];$('batchResult').innerHTML='';$('commitBatch').disabled=true;pendingBatch=null;}));
+ $('dlTemplate').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([HEAD.concat(OPT).join(',')+'\nT-001,Sample Student,DEMO-0001,Demo College North,Computer Science,2026-27,General,2026-08-01,2027-06-30,attested,Regular,N,N,N\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='verifynet_template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),500);});
+ $('csvFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>500000){toast('File too large for the demo (500 KB limit).');return;}const rd=new FileReader();rd.onload=()=>{$('csvText').value=String(rd.result);runCheck();};rd.readAsText(f);});
+ $('runCheck').addEventListener('click',runCheck);
+ $('commitBatch').addEventListener('click',commit);
+ $('resBody').addEventListener('click',onRes);
+ $('ppLookup').addEventListener('click',lookup);
+ $('consBody').addEventListener('click',async e=>{
+  const c=e.target.closest('button[data-cons]');const k=e.target.closest('button[data-corr]');
+  if(c){const ref=c.dataset.cons;const x=S.consent[ref];x.active=!x.active;await append(x.active?'CONSENT':'WITHDRAWN','Consent '+(x.active?'granted again':'withdrawn')+' for '+ref.slice(0,6)+'***');toast(x.active?'Consent active again.':'Consent withdrawn. Verifier lookups for this student now return Not verified.');renderAll();}
+  if(k){await append('CORRECTION','Correction requested (s.12) for '+k.dataset.corr.slice(0,6)+'***');toast('Correction request logged. A real system would route it to the data fiduciary.');renderAll();}
+ });
+ $('srcBody').addEventListener('click',async e=>{const b=e.target.closest('button[data-src]');if(!b)return;const k=b.dataset.src;S.sources[k]=!S.sources[k];await append('SOURCE',(SOURCES.find(s=>s.k===k).name)+' set '+(S.sources[k]?'online':'offline')+' (simulated)');renderAll();});
+ $('btnVerify').addEventListener('click',async()=>{await renderLedger();toast(chainOk(await verifyChain())?'Chain verified: every hash, link and signature checks out.':'Chain broken: an entry no longer matches its hash.');});
+ $('btnTamper').addEventListener('click',async()=>{await tamper();toast('Entry 3 altered. The chain now fails.');});
+ $('btnRestore').addEventListener('click',async()=>{await untamper();toast('Entry 3 restored. The chain verifies again.');});
+ $('tourBtn').addEventListener('click',()=>tourGo(0));
+ $('tourNext').addEventListener('click',()=>tourGo(tourStep+1));
+ $('tourStop').addEventListener('click',tourStop);
+}
+async function boot(){
+ const saved=loadSaved();
+ const restored=await initSigner(saved);
+ if(saved&&restored){S=saved.S;POL.splice(0,POL.length,...saved.POL);}
+ else{
+  fresh('dual');
+  await append('GENESIS','Demo ledger started');
+  await append('LOAD','Scenario "dual" loaded with '+S.records.length+' synthetic records');
+  await append('CHECK','Rules run on all records');
+ }
+ wire();applyRole();
+}
+boot();
+window.__verifynet={S:()=>S,findings,passport};
+})();
+
+</script>
+</body>
+</html>
