@@ -1,0 +1,7 @@
+id,student,reference,institution,programme,year,category,start,end,source,seat,nri,oci,fn
+F-301,Sana Demo,999900000301,Demo Technical Institute,Mechanical,2026-27,,2026-08-01,2027-06-30,attested,Regular,N,N,N
+F-302,Dev Demo,12345,Demo Technical Institute,Mechanical,2026-27,General,2027-06-30,2026-08-01,attested,Regular,N,N,N
+F-303,,999900000303,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,N,N,N
+F-304,Mini Demo,999900000304,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01
+F-305,Lata Demo,999900000305,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Reserved,N,N,N
+F-306,Omar Demo,999900000306,Demo Technical Institute,Mechanical,2026-27,General,2026-08-01,2027-06-30,attested,Regular,maybe,N,N
